@@ -1,0 +1,34 @@
+[package]
+name = "ireader"
+version = "0.2.0"
+description = "iReader - 水滴玻璃质感小说阅读器"
+authors = ["iReader"]
+edition = "2021"
+
+[lib]
+name = "ireader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+encoding_rs = "0.8"
+regex = "1"
+epub = "2"
+pdf-extract = "0.7"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.21"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+opt-level = 3
+
+[features]
+devtools = ["tauri/devtools"]

@@ -1,0 +1,116 @@
+/* ============================================
+   iReader - 主题与背景系统
+   Theme & Background System
+   ============================================ */
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  color: var(--text-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+#bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.2) 40%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+body[data-theme="default"] #bg-photo {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #1a1a2e 100%);
+}
+
+body[data-theme="forest"] #bg-photo {
+  background:
+    linear-gradient(135deg, #1a3a1a, #2d5016),
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="ocean"] #bg-photo {
+  background:
+    linear-gradient(135deg, #0a2a4a, #1a4a6e),
+    url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="mountain"] #bg-photo {
+  background:
+    linear-gradient(135deg, #2a2a1a, #4a3a2a),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="night"] #bg-photo {
+  background:
+    linear-gradient(135deg, #0a0a2e, #1a1a3e),
+    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="rain"] #bg-photo {
+  background:
+    linear-gradient(135deg, #2a3a4a, #3a4a5a),
+    url('https://images.unsplash.com/photo-1515694346937-94d85e39e29a?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="abstract"] #bg-photo {
+  background:
+    linear-gradient(135deg, #2a1a4a, #4a2a6a),
+    url('https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80');
+  background-size: auto, cover;
+}
+
+body[data-theme="day-warm"] #bg-photo {
+  background: linear-gradient(135deg, #f5e6d3, #e8d5c4, #f0dcc8);
+}
+
+body[data-theme="day-cool"] #bg-photo {
+  background: linear-gradient(135deg, #e3eef5, #d0e0ed, #dde8f0);
+}
+
+body[data-theme="custom"] #bg-photo {
+  background-image: var(--custom-bg);
+}
+
+/* Light theme overrides */
+body[data-theme="day-warm"],
+body[data-theme="day-cool"] {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-hover: rgba(255, 255, 255, 0.35);
+  --glass-border-light: rgba(255, 255, 255, 0.4);
+  --glass-highlight: rgba(255, 255, 255, 0.3);
+  --text-primary: rgba(30, 30, 30, 0.95);
+  --text-secondary: rgba(50, 50, 50, 0.75);
+  --text-muted: rgba(80, 80, 80, 0.6);
+  --text-shadow: rgba(255, 255, 255, 0.5);
+}
+
+body[data-theme="day-warm"] #bg-overlay,
+body[data-theme="day-cool"] #bg-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
